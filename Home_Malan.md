@@ -21,7 +21,16 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
      curated human-facing nav surface, not a comprehensive catalog —
      leave that to the Index. -->
 
-*No categories yet. Add them here as the wiki grows.*
+### Clinical & Genetics
+
+- [Malan Syndrome](Malan-Syndrome) — the disease entity: clinical features, diagnosis, management
+- [NFIX](NFIX) — the causal gene and its disease mechanism
+- [Overgrowth Syndromes: Differential Diagnosis](Overgrowth-Syndromes-Differential-Diagnosis) — Malan syndrome among the Sotos-like overgrowth conditions
+
+### Literature
+
+- [Publications — Malan Syndrome Corpus](Publications-Malan-Corpus) — the raw source corpus this wiki draws from
+- [Key Publications — Malan Syndrome](Key-Publications-Malan-Syndrome) — capsule summaries of the foundational papers
 
 ## Getting Started
 
