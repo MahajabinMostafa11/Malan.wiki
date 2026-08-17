@@ -2,6 +2,7 @@
 type: index
 up: "[[SCHEMA_Malan]]"
 tags: [conventions, vocabulary, kg]
+timestamp: "2026-08-17T02:08:02-04:00"
 ---
 
 # Edge Types

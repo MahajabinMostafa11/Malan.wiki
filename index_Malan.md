@@ -1,6 +1,7 @@
 ---
 type: index
 up: "[[Home_Malan]]"
+timestamp: "2026-08-17T02:21:06-04:00"
 ---
 
 # Index — Malan

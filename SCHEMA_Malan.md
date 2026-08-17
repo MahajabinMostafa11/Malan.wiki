@@ -1,6 +1,7 @@
 ---
 type: reference
 up: "[[Home_Malan]]"
+timestamp: "2026-08-17T02:16:40-04:00"
 ---
 
 # Wiki Schema — Malan
@@ -47,6 +48,7 @@ tags: [topic-a, topic-b]
 - `type:` — what kind of page this is (use `untyped` if unsure)
 - `up:` — parent page in the hierarchy (usually a category page or index)
 - `created:` — ISO date (`YYYY-MM-DD`) the page was first created
+- `timestamp:` — ISO 8601 UTC datetime of the last substantive edit
 
 **Optional typed edges** (add when the relationship is clear):
 - `source:` — literature or raw source this page summarizes
@@ -66,7 +68,7 @@ tags: [topic-a, topic-b]
 Two frontmatter fields outside the standard set, specific to this wiki's disease-ontology grounding:
 
 - `mondo:` — the [MONDO](https://www.ebi.ac.uk/ols4/ontologies/mondo) ontology ID for the project's disease entity, e.g. `mondo: "MONDO:0013885"` for Malan syndrome. **Home page only, single value.** For future wikis, set at wiki creation via `init-wiki.sh --mondo "MONDO:ID"` (spliced into the Home page's frontmatter automatically). For this wiki, it was set by hand on `Home_Malan.md` since the wiki already existed. Do not add `mondo:` to any page other than Home — it identifies the project's subject, not per-page content.
-- `modified:` — ISO date (`YYYY-MM-DD`) a page was last substantively updated. Not auto-generated; set by hand whenever an ingest or edit meaningfully changes a page's content (see the Ingest checklist below). Omit on pages that have never been revised past creation.
+- `timestamp:` — ISO 8601 UTC datetime of the last substantive edit. OKF-conformant field (Google Cloud Open Knowledge Format spec, June 2026). Set by hand during ingest: `date -u +%Y-%m-%dT%H:%M:%SZ`. `created:` is kept separately as the page's original creation date and is never updated after creation.
 
 ## Page types
 
@@ -214,7 +216,7 @@ When new sources, experiments, or milestones arrive:
 
 1. Read the source material
 2. Discuss key takeaways with the user
-3. Create new pages or update existing ones (with frontmatter). New pages get `created:` set to today; existing pages being substantively changed get `modified:` set to today.
+3. Create new pages or update existing ones (with frontmatter). New pages get `created:` set to today. For any EXISTING page whose content changes, set `timestamp:` to the current UTC datetime (`date -u +%Y-%m-%dT%H:%M:%SZ`).
 4. Update cross-references on all affected pages
 5. Update `index_Malan.md`
 6. Append to `log_Malan.md`

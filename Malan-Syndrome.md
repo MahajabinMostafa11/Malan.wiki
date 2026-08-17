@@ -4,6 +4,7 @@ up: "[[Home_Malan]]"
 source: "[[Key-Publications-Malan-Syndrome]]"
 related: ["[[NFIX]]", "[[Marshall-Smith-Syndrome]]", "[[Overgrowth-Syndromes-Differential-Diagnosis]]"]
 created: "2026-08-17"
+timestamp: "2026-08-17T02:21:06-04:00"
 ---
 
 # Malan Syndrome
