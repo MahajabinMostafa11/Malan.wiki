@@ -46,6 +46,7 @@ tags: [topic-a, topic-b]
 **Required fields**:
 - `type:` — what kind of page this is (use `untyped` if unsure)
 - `up:` — parent page in the hierarchy (usually a category page or index)
+- `created:` — ISO date (`YYYY-MM-DD`) the page was first created
 
 **Optional typed edges** (add when the relationship is clear):
 - `source:` — literature or raw source this page summarizes
@@ -59,6 +60,13 @@ tags: [topic-a, topic-b]
 - Cross-references in frontmatter use `[[Page-Name]]` wikilink format for Obsidian compatibility
 - Cross-references in body text use `[Display](Page-Name)` format for GitHub wiki compatibility
 - The frontmatter feeds the knowledge graph pipeline for SPARQL queries
+
+## MONDO and modification tracking
+
+Two frontmatter fields outside the standard set, specific to this wiki's disease-ontology grounding:
+
+- `mondo:` — the [MONDO](https://www.ebi.ac.uk/ols4/ontologies/mondo) ontology ID for the project's disease entity, e.g. `mondo: "MONDO:0013885"` for Malan syndrome. **Home page only, single value.** For future wikis, set at wiki creation via `init-wiki.sh --mondo "MONDO:ID"` (spliced into the Home page's frontmatter automatically). For this wiki, it was set by hand on `Home_Malan.md` since the wiki already existed. Do not add `mondo:` to any page other than Home — it identifies the project's subject, not per-page content.
+- `modified:` — ISO date (`YYYY-MM-DD`) a page was last substantively updated. Not auto-generated; set by hand whenever an ingest or edit meaningfully changes a page's content (see the Ingest checklist below). Omit on pages that have never been revised past creation.
 
 ## Page types
 
@@ -206,7 +214,7 @@ When new sources, experiments, or milestones arrive:
 
 1. Read the source material
 2. Discuss key takeaways with the user
-3. Create new pages or update existing ones (with frontmatter)
+3. Create new pages or update existing ones (with frontmatter). New pages get `created:` set to today; existing pages being substantively changed get `modified:` set to today.
 4. Update cross-references on all affected pages
 5. Update `index_Malan.md`
 6. Append to `log_Malan.md`
